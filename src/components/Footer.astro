@@ -104,6 +104,16 @@ const tel = telHref();
         <li><a href="/politique-de-confidentialite/">Confidentialité</a></li>
         <li><a href="/plan-du-site/">Plan du site</a></li>
       </ul>
+      <!--
+        Credit studio. L'ancre est la marque, « Prat Studio », et rien d'autre :
+        une expression commerciale repetee dans le pied de page de plusieurs
+        sites clients est un schema de liens que Google sanctionne.
+        Ce composant est partage, donc le lien apparait une fois par page et
+        nulle part ailleurs sur le site.
+      -->
+      <p class="ftr__credit">
+        Réalisé par <a href="https://www.pratstudio.fr" target="_blank" rel="noopener">Prat Studio</a>
+      </p>
     </div>
   </div>
 </footer>
@@ -196,4 +206,20 @@ const tel = telHref();
   .ftr__legal { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
   .ftr__legal a { color: var(--zinc-400); text-decoration: none; }
   .ftr__legal a:hover { color: #fff; }
+
+  /* Attenue au repos, lisible au survol, et focus visible au clavier. */
+  .ftr__credit { color: var(--zinc-500); }
+  .ftr__credit a {
+    color: var(--zinc-400);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color var(--t-fast, 0.15s) ease, border-color var(--t-fast, 0.15s) ease;
+  }
+  .ftr__credit a:hover { color: #fff; border-bottom-color: currentColor; }
+  .ftr__credit a:focus-visible {
+    color: #fff;
+    outline: 2px solid var(--clay-400);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 </style>
