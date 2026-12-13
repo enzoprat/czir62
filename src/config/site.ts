@@ -347,6 +347,29 @@ export const google = {
 /* ---------------------------------------------------------------------------
  * 3. Reseaux (uniquement ceux qui existent reellement)
  * ------------------------------------------------------------------------ */
+/* ---------------------------------------------------------------------------
+ * 3 bis. Formulaire — livraison des demandes
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Cle Web3Forms. Elle est ici, en clair, et c'est voulu.
+ *
+ * Web3Forms refuse les appels serveur sur le plan gratuit : l'envoi part du
+ * navigateur, donc la cle finit dans le bundle quoi qu'il arrive. Elle n'a
+ * jamais ete un secret — le plan gratuit ne permet meme pas de la restreindre
+ * a un domaine (« Restrict to Domain » est une fonctionnalite Pro).
+ *
+ * Elle a d'abord ete posee en variable d'environnement PUBLIC_WEB3FORMS_KEY.
+ * Cette variable n'a jamais ete renseignee sur Vercel : du 11 septembre au
+ * 13 decembre 2026, le formulaire a renvoye une erreur a chaque envoi, et
+ * aucune demande n'est arrivee. Une valeur publique qui ne protege rien mais
+ * ajoute une etape manuelle oubliable est un mauvais arbitrage : elle est
+ * desormais versionnee, et le formulaire fonctionne des le prochain push.
+ *
+ * Pour la changer : modifier ici, pousser. Le deploiement est automatique.
+ */
+export const WEB3FORMS_KEY = '2fa1d09d-4eea-41c0-8996-7f8ed6c178c9';
+
 export const socials: ReadonlyArray<{ name: string; url: string }> = [
   // { name: 'Facebook', url: 'https://www.facebook.com/...' },
 ];

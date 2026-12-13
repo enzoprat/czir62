@@ -21,6 +21,7 @@ import type { Attribution, Lead, LeadInput, LeadOrigin } from '@/lib/leads/types
 import { generateLeadId } from '@/lib/leads/id';
 import { dispatchLead } from '@/lib/leads/sinks';
 import { services } from '@/data/services';
+import { WEB3FORMS_KEY } from '@/config/site';
 
 export const prerender = false;
 
@@ -234,7 +235,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // n'accepte pas les appels serveur), cette route ne livre rien et ce n'est
   // pas un echec : elle valide, enrichit et journalise. Renvoyer 502 ici
   // ferait echouer un formulaire qui fonctionne.
-  const livraisonCliente = Boolean(process.env.PUBLIC_WEB3FORMS_KEY);
+  const livraisonCliente = Boolean(process.env.PUBLIC_WEB3FORMS_KEY || WEB3FORMS_KEY);
 
   if (!delivered && !livraisonCliente) {
     console.error('[lead] Aucune destination n’a accepté le lead', id, results);

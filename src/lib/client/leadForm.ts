@@ -12,6 +12,7 @@
 
 import { getAttribution, track } from './tracking';
 import { envoyerWeb3Forms } from './web3forms';
+import { WEB3FORMS_KEY } from '@/config/site';
 import type { LeadOrigin } from '../leads/types';
 
 const ENDPOINT = import.meta.env.PUBLIC_LEAD_ENDPOINT || '/api/lead/';
@@ -21,7 +22,7 @@ const ENDPOINT = import.meta.env.PUBLIC_LEAD_ENDPOINT || '/api/lead/';
  * mais c'est le navigateur qui livre le mail — Web3Forms refuse les appels
  * serveur sur le plan gratuit. Voir ./web3forms.ts.
  */
-const W3F = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
+const W3F = (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) || WEB3FORMS_KEY;
 
 export interface SubmitInput {
   origin: LeadOrigin;
